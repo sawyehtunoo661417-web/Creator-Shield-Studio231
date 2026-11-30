@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CreatorShield & Growth Studio</title>
+    <title>CreatorShield & Growth Studio | TikTok & YouTube Assistant</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -12,152 +12,261 @@
             theme: {
                 extend: {
                     colors: {
-                        darkbg: '#09090b',
-                        cardbg: '#121215',
-                        bordercol: '#27272a',
-                        tiktok: '#fe2c55',
-                        youtube: '#ff0000'
+                        brand: {
+                            tiktok: '#ff0050',
+                            tiktokCyan: '#00f2ea',
+                            youtube: '#ff0000',
+                            darkBg: '#0b0f19',
+                            darkCard: '#131929',
+                            darkBorder: '#1f2942'
+                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #09090b; color: #f4f4f5; font-family: sans-serif; }
-        .glass-card { background: rgba(24, 24, 27, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(63, 63, 70, 0.4); }
-        #app-splash-screen {
-            position: fixed; inset: 0; z-index: 99999;
-            background: linear-gradient(135deg, #071952 0%, #0b2447 45%, #1d4ed8 100%);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
-        }
-        #app-splash-screen.splash-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .splash-bar { width: 180px; height: 4px; background: rgba(255, 255, 255, 0.15); border-radius: 999px; overflow: hidden; margin-top: 22px; }
-        .splash-bar-fill { width: 100%; height: 100%; background: #60a5fa; animation: load 1.2s ease-out forwards; }
-        @keyframes load { 0% { width: 0%; } 100% { width: 100%; } }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif; }
+        .myanmar-text { line-height: 1.75; }
+        @keyframes loadingBar { 0% { width: 0%; } 60% { width: 75%; } 100% { width: 100%; } }
+        .animate-loading-bar { animation: loadingBar 1.1s ease-out forwards; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 dark:bg-brand-darkBg dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
-    <!-- Splash Screen -->
-    <div id="app-splash-screen">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-400 to-blue-600 flex items-center justify-center shadow-lg mb-4">
-            <span class="text-white font-bold text-2xl">CS</span>
+    <!-- Splash Screen (Auto-hides in 1.2s even on slow internet) -->
+    <div id="app-splash-screen" class="fixed inset-0 z-[100] bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 flex flex-col items-center justify-center p-6 transition-opacity duration-500">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-sky-400 via-blue-500 to-indigo-500 flex items-center justify-center text-white shadow-2xl mb-4 border border-white/20 font-extrabold text-2xl">
+            CS
         </div>
-        <h1 class="text-xl font-bold text-white">CreatorShield Studio</h1>
-        <p class="text-xs text-blue-200 mt-1.5">TikTok & YouTube စစ်ဆေးရေးနှင့် အကြံပေးစတူဒီယို ဖွင့်လှစ်နေပါသည်...</p>
-        <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">CreatorShield Studio</h2>
+        <p class="text-xs sm:text-sm text-sky-200 mt-1 myanmar-text text-center">TikTok & YouTube စစ်ဆေးရေးနှင့် အကြံပေးစတူဒီယို ဖွင့်လှစ်နေပါသည်...</p>
+        <div class="w-48 sm:w-56 h-1.5 bg-blue-950/80 border border-sky-400/20 rounded-full overflow-hidden mt-5">
+            <div class="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-white rounded-full animate-loading-bar"></div>
+        </div>
     </div>
 
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
     <!-- Header -->
-    <header class="border-b border-zinc-800 bg-zinc-950/90 sticky top-0 z-40">
-        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#fe2c55] to-[#ff0000] flex items-center justify-center text-white font-bold">CS</div>
-                <div>
-                    <h1 class="font-bold text-base text-white leading-tight">CreatorShield Studio</h1>
-                    <p class="text-[11px] text-zinc-400">Copyright & Growth Assistant</p>
+    <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-brand-darkBorder bg-white/90 dark:bg-brand-darkBg/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-rose-500 via-indigo-600 to-cyan-400 flex items-center justify-center text-white font-extrabold text-base shrink-0 shadow-md">
+                    CS
+                </div>
+                <div class="truncate">
+                    <h1 class="font-extrabold text-sm sm:text-lg tracking-tight truncate">CreatorShield Studio</h1>
+                    <p class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate" data-i18n="app_sub">TikTok & YouTube စစ်ဆေးရေးနှင့် အကြံပေးစတူဒီယို</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <!-- Auth Buttons -->
-                <button id="header-signin-btn" onclick="openAuthModal('signin')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-medium text-white">
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-brand-darkBorder bg-slate-100 dark:bg-brand-darkCard text-xs font-bold hover:border-indigo-500 transition">
+                    <span id="lang-label">EN / မြန်မာ</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-brand-darkBorder bg-slate-100 dark:bg-brand-darkCard text-xs font-bold hover:border-indigo-500 transition" title="Theme">
+                    <span id="theme-icon">☀️</span>
+                </button>
+
+                <!-- Upgrade / Payment Button -->
+                <button onclick="openModal('payment-modal')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-xs shadow-sm hover:opacity-95 transition">
+                    VIP / ငွေပေးချေမှု
+                </button>
+
+                <!-- Sign In / Create Button -->
+                <button id="header-signin-btn" onclick="openAuthModal('signin')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
                     Sign In / Create
                 </button>
-                <div id="header-user-group" class="hidden flex items-center gap-2">
-                    <button onclick="openProfileModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-800 border border-zinc-700 text-xs text-white">
-                        <span id="header-user-name">User</span>
+
+                <!-- Logged-in User Controls -->
+                <div id="header-user-controls" class="hidden flex items-center gap-1.5">
+                    <button onclick="openProfileModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-brand-darkCard border border-slate-200 dark:border-brand-darkBorder text-xs font-bold hover:border-indigo-500 transition">
+                        <span id="header-avatar" class="w-5 h-5 rounded-full bg-indigo-600 text-white text-[10px] flex items-center justify-center">C</span>
+                        <span id="header-username" class="max-w-[75px] truncate">Creator</span>
                     </button>
-                    <button onclick="logoutUser()" class="px-2.5 py-1.5 rounded-lg bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-medium">
+                    <button onclick="handleSignOut()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 border border-rose-500/30 text-xs font-bold hover:bg-rose-500/25 transition">
                         Log Out
                     </button>
                 </div>
-                <button onclick="openPricingModal()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-medium">
-                    VIP / ငွေပေးချေမှု
-                </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <!-- Main Dashboard -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-6">
         
-        <!-- Platform & Upload Card -->
-        <div class="glass-card rounded-2xl p-5">
-            <div class="flex justify-between items-center mb-4">
-                <h2 class="text-sm font-bold text-white">၁။ ပလက်ဖောင်း ရွေးချယ်၍ ဗီဒီယိုထည့်ပါ</h2>
-                <span id="plan-badge" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Free Trial (၃ ရက်)</span>
+        <!-- Status Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-indigo-600/15 via-blue-600/10 to-rose-600/15 border border-indigo-500/25 p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-500" data-i18n="banner_tag">AI Pre-Publish Video Auditor</span>
+                <h2 class="text-sm sm:text-base font-bold myanmar-text" data-i18n="banner_title">ဗီဒီယို မတင်မီ မူပိုင်ခွင့် (Copyright)၊ စည်းကမ်းချက်နှင့် View တိုးနှုန်းကို ကြိုတင်စစ်ဆေးပါ</h2>
             </div>
-
-            <div class="grid grid-cols-2 gap-3 mb-4">
-                <button id="btn-tiktok" onclick="setPlatform('tiktok')" class="py-2.5 rounded-xl bg-zinc-800 border-2 border-[#fe2c55] text-white text-xs font-bold">TikTok စစ်ဆေးမည်</button>
-                <button id="btn-youtube" onclick="setPlatform('youtube')" class="py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 text-xs font-bold">YouTube စစ်ဆေးမည်</button>
-            </div>
-
-            <div onclick="document.getElementById('video-input').click()" class="border-2 border-dashed border-zinc-700 hover:border-blue-500 rounded-xl p-6 text-center cursor-pointer bg-zinc-900/40">
-                <input type="file" id="video-input" accept="video/*" class="hidden" onchange="handleVideoUpload(event)">
-                <p id="upload-title" class="text-sm font-semibold text-white">ဗီဒီယိုဖိုင် ရွေးချယ်ရန် နှိပ်ပါ</p>
-                <p id="upload-sub" class="text-xs text-zinc-400 mt-1">ဖိုင်ဆိုဒ် (MB) အကန့်အသတ်မရှိ စစ်ဆေးနိုင်ပါသည်</p>
-            </div>
-
-            <div id="video-preview-box" class="hidden mt-4 space-y-3">
-                <video id="video-player" controls class="w-full max-h-60 rounded-xl bg-black"></video>
-                <input type="text" id="video-caption" placeholder="ဗီဒီယို ခေါင်းစဉ် / Caption ထည့်ပါ..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white">
-                <button onclick="runAudit()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#fe2c55] to-[#ff0000] text-white font-bold text-sm">
-                    စတင်စစ်ဆေးပြီး အကြံပြုချက်ရယူမည်
-                </button>
+            <div class="flex items-center gap-2">
+                <span id="active-plan-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+                    Free Trial (၃ ရက် အခမဲ့)
+                </span>
             </div>
         </div>
 
-        <!-- Audit Result Card -->
-        <div id="result-section" class="hidden glass-card rounded-2xl p-5 space-y-4">
-            <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
-                <h3 class="font-bold text-white text-sm">စစ်ဆေးတွေ့ရှိချက် ရလဒ်</h3>
-                <span id="score-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs">92 / 100</span>
-            </div>
-            <div class="grid md:grid-cols-2 gap-3 text-xs">
-                <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800">
-                    <p class="font-bold text-amber-400 mb-1">မူပိုင်ခွင့် (Copyright) စစ်ဆေးချက်</p>
-                    <p id="copyright-msg" class="text-zinc-300 leading-relaxed"></p>
-                </div>
-                <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800">
-                    <p class="font-bold text-blue-400 mb-1">စည်းကမ်းချက် (Guidelines) စစ်ဆေးချက်</p>
-                    <p id="guideline-msg" class="text-zinc-300 leading-relaxed"></p>
-                </div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs">
-                <p class="font-bold text-emerald-400 mb-1">အကြံပြု Hashtags & View တိုးနည်း</p>
-                <p id="growth-msg" class="text-zinc-300 leading-relaxed"></p>
-            </div>
-        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Column: Video Input & Details -->
+            <div class="lg:col-span-7 space-y-5">
+                <div class="rounded-2xl bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-brand-darkBorder p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-sm sm:text-base myanmar-text" data-i18n="step1_title">၁။ Platform ရွေးချယ်၍ ဗီဒီယို ထည့်သွင်းပါ</h3>
+                        <span class="text-[11px] text-slate-400">No Size Limit (MB)</span>
+                    </div>
 
-        <!-- Contact Creator -->
-        <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <span class="text-zinc-400">အကူအညီလိုအပ်ပါက ဖန်တီးသူထံ ဆက်သွယ်ရန်-</span>
-            <div class="flex gap-2">
-                <a href="https://t.me/" target="_blank" class="px-3 py-1.5 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-500/30">Telegram</a>
-                <a href="viber://chat" class="px-3 py-1.5 rounded-lg bg-purple-500/20 text-purple-400 border border-purple-500/30">Viber</a>
-                <a href="https://m.me/" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-500/30">Messenger</a>
+                    <!-- Platform Selector -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="plat-tiktok" onclick="selectPlatform('tiktok')" class="py-3 px-4 rounded-xl border-2 border-rose-500 bg-rose-500/10 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <span>🎵 TikTok Video</span>
+                        </button>
+                        <button type="button" id="plat-youtube" onclick="selectPlatform('youtube')" class="py-3 px-4 rounded-xl border border-slate-200 dark:border-brand-darkBorder hover:border-red-500 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <span>▶️ YouTube / Shorts</span>
+                        </button>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div onclick="document.getElementById('video-file-input').click()" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-6 text-center cursor-pointer bg-slate-50/70 dark:bg-slate-900/50 transition">
+                        <input type="file" id="video-file-input" accept="video/*" class="hidden" onchange="onVideoSelected(event)">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center mx-auto mb-2.5 text-xl font-bold">
+                            🎬
+                        </div>
+                        <p id="file-title" class="font-bold text-sm myanmar-text" data-i18n="upload_prompt">ဗီဒီယိုဖိုင် ရွေးချယ်ရန် ဤနေရာကို နှိပ်ပါ</p>
+                        <p id="file-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-1 myanmar-text" data-i18n="upload_hint">MP4, MOV, MKV ဖိုင်ဆိုဒ် အကန့်အသတ်မရှိ စစ်ဆေးနိုင်ပါသည်</p>
+                    </div>
+
+                    <!-- Video Preview -->
+                    <div id="preview-wrapper" class="hidden space-y-3">
+                        <video id="video-preview" controls class="w-full max-h-64 rounded-xl bg-black border border-slate-800"></video>
+                    </div>
+
+                    <!-- Video Metadata Inputs -->
+                    <div class="space-y-3 pt-1">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 myanmar-text" data-i18n="label_caption">ဗီဒီယို ခေါင်းစဉ် / Caption နှင့် Hashtags</label>
+                            <textarea id="input-caption" rows="2" placeholder="ဥပမာ - ရန်ကုန်ညဈေးတန်း အစားအသောက် Vlog #MyanmarFood #Vlog" class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-brand-darkBorder px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 myanmar-text"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 myanmar-text" data-i18n="label_audio">နောက်ခံအသံ / တေးဂီတ အမျိုးအစား</label>
+                                <select id="input-audio" class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-brand-darkBorder px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 myanmar-text">
+                                    <option value="original">ကိုယ်ပိုင်အသံ (Original Voice / Sound)</option>
+                                    <option value="platform_lib">TikTok / YouTube တရားဝင် သီချင်းစာကြည့်တိုက်</option>
+                                    <option value="external_song">ပြင်ပ နာမည်ကြီးသီချင်း (Commercial Song)</option>
+                                    <option value="nocopyright">No-Copyright / Royalty-Free Music</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 myanmar-text" data-i18n="label_source">ဗီဒီယို ရင်းမြစ် (Content Source)</label>
+                                <select id="input-source" class="w-full rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-brand-darkBorder px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 myanmar-text">
+                                    <option value="self_filmed">ကိုယ်တိုင်ရိုက်ကူးတည်းဖြတ်ထားသည်</option>
+                                    <option value="reedit">ရုပ်ရှင် / အခြားသူဗီဒီယို ပြန်ဖြတ်ညှပ်ထားသည်</option>
+                                    <option value="watermark">အခြား App တံဆိပ် (Watermark) ပါနေသည်</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="startVideoAudit()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-600 hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition myanmar-text" data-i18n="btn_audit">
+                            🔍 ဗီဒီယိုကို အသေးစိတ် စစ်ဆေးပြီး အကြံပြုချက်ရယူမည်
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Audit History -->
+                <div class="rounded-2xl bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-brand-darkBorder p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-sm sm:text-base myanmar-text" data-i18n="history_title">စစ်ဆေးပြီး မှတ်တမ်းများ (Audit History)</h3>
+                        <button onclick="clearHistory()" class="text-xs text-rose-500 hover:underline font-semibold">Clear All</button>
+                    </div>
+                    <div id="history-list" class="space-y-2.5 text-xs">
+                        <p class="text-slate-500 dark:text-slate-400 py-3 text-center myanmar-text">စစ်ဆေးထားသော ဗီဒီယို မှတ်တမ်း မရှိသေးပါ။</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Audit Results & Growth Advice -->
+            <div class="lg:col-span-5 space-y-5">
+                <div id="audit-result-card" class="rounded-2xl bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-brand-darkBorder p-5 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 dark:border-brand-darkBorder pb-3">
+                        <h3 class="font-bold text-sm sm:text-base myanmar-text" data-i18n="res_title">AI စစ်ဆေးမှု ရလဒ်နှင့် အကြံပြုချက်</h3>
+                        <span id="res-score" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-500">Ready</span>
+                    </div>
+
+                    <div id="res-placeholder" class="py-10 text-center space-y-2">
+                        <div class="text-3xl">🛡️</div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 myanmar-text" data-i18n="res_wait">ဗီဒီယို ရွေးချယ်ပြီး "စစ်ဆေးမည်" ခလုတ်ကို နှိပ်ပါက မူပိုင်ခွင့်နှင့် View တိုးစေမည့် အကြံပြုချက်များ ဤနေရာတွင် ပေါ်လာပါမည်။</p>
+                    </div>
+
+                    <div id="res-content" class="hidden space-y-3.5 text-xs sm:text-sm">
+                        <!-- Copyright Status -->
+                        <div id="box-copyright" class="p-3.5 rounded-xl border">
+                            <div class="font-bold mb-1 flex items-center justify-between">
+                                <span>©️ မူပိုင်ခွင့် (Copyright Risk)</span>
+                                <span id="badge-copyright" class="text-[11px] px-2 py-0.5 rounded font-bold">LOW</span>
+                            </div>
+                            <p id="text-copyright" class="text-xs leading-relaxed myanmar-text"></p>
+                        </div>
+
+                        <!-- Policy & Guidelines -->
+                        <div id="box-policy" class="p-3.5 rounded-xl border">
+                            <div class="font-bold mb-1 flex items-center justify-between">
+                                <span>📋 စည်းကမ်းချက် (Community Guidelines)</span>
+                                <span id="badge-policy" class="text-[11px] px-2 py-0.5 rounded font-bold">SAFE</span>
+                            </div>
+                            <p id="text-policy" class="text-xs leading-relaxed myanmar-text"></p>
+                        </div>
+
+                        <!-- Algorithm & View Growth -->
+                        <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 space-y-2">
+                            <div class="font-bold text-indigo-500">🚀 View တိုးစေရန်နှင့် Algorithm အကြံပြုချက်</div>
+                            <ul id="list-growth" class="list-disc pl-4 space-y-1.5 text-xs text-slate-700 dark:text-slate-300 myanmar-text"></ul>
+                        </div>
+
+                        <!-- Recommended Hashtags -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-brand-darkBorder">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="font-bold text-xs text-emerald-500"># အကြံပြု Hashtags & Tags</span>
+                                <button onclick="copyTags()" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-bold">Copy</button>
+                            </div>
+                            <p id="text-tags" class="text-xs font-mono text-slate-600 dark:text-slate-300 break-words"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Creator Card -->
+                <div class="rounded-2xl bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-brand-darkBorder p-4 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-xs sm:text-sm myanmar-text">ဖန်တီးသူထံ တိုက်ရိုက်ဆက်သွယ်ရန် (Support)</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 myanmar-text">အကောင့်အဆင့်မြှင့်ခြင်းနှင့် အကြံပြုချက်များ ပေးပို့နိုင်ပါသည်</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-xs font-bold text-center">
+                        <a href="https://t.me/" target="_blank" class="py-2.5 rounded-xl bg-sky-500/15 text-sky-500 border border-sky-500/30 hover:bg-sky-500/25 transition">Telegram</a>
+                        <a href="viber://chat" class="py-2.5 rounded-xl bg-purple-500/15 text-purple-500 border border-purple-500/30 hover:bg-purple-500/25 transition">Viber</a>
+                        <a href="https://m.me/" target="_blank" class="py-2.5 rounded-xl bg-blue-500/15 text-blue-500 border border-blue-500/30 hover:bg-blue-500/25 transition">Messenger</a>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
 
-    <!-- Sign In / Create Account Modal -->
-    <div id="auth-modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-4">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-sm w-full p-5 space-y-4">
-            <div class="flex justify-between items-center">
-                <h3 class="font-bold text-white text-sm">အကောင့်စနစ် (Account)</h3>
-                <button onclick="closeModal('auth-modal')" class="text-zinc-400 text-lg">&times;</button>
-            </div>
-            <div class="grid grid-cols-2 gap-2 bg-zinc-950 p-1 rounded-xl text-xs">
-                <button id="tab-signin" onclick="switchAuthTab('signin')" class="py-2 rounded-lg bg-blue-600 text-white font-bold">Sign In</button>
-                <button id="tab-create" onclick="switchAuthTab('create')" class="py-2 rounded-lg text-zinc-400 font-bold">Create Account</button>
-            </div>
-            <div class="space-y-3">
-                <input type="text" id="auth-name" placeholder="အမည် (Name)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
-                <input type="text" id="auth-email" placeholder="Email သို့မဟုတ် ဖုန်းနံပါတ်" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
-                <input type="password" id="auth-pass" placeholder="စကားဝှက် (Password)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
+    <!-- Sign In & Create Account Modal -->
+    <div id="signin-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-2xl bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-brand-darkBorder p-6 shadow-2xl relative">
+            <button onclick="closeModal('signin-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-brand-darkBorder mb-4 mt-2">
+                <button type="button" id="auth-tab-signin" onclick="switchAuthMode('signin')" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">Sign In (အကောင့်ဝင်ရန်)</button>
+                <button type="button" id="auth-tab-create" onclick="switchAuthMode('create')" class="py-2 rounded-lg text-xs font-bold text-slate-500 translder="စကားဝှက် (Password)" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white">
                 <button id="auth-submit-btn" onclick="submitAuth()" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs">Sign In ဝင်မည်</button>
             </div>
         </div>
