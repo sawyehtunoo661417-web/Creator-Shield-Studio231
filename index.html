@@ -1,10 +1,5 @@
 <!DOCTYPE html>
-
-                    e.preventDefault();
-                    dz.classList.add('border-indigo-500', 'bg-indigo-500/10');
-                });
-            });
-            ['dragleave', 'drop'].forEach(evName => {<html lang="my" class="dark">
+<html lang="my" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1528,13 +1523,18 @@
             if (!dz) return;
             ['dragenter', 'dragover'].forEach(evName => {
                 dz.addEventListener(evName, (e) => {
+                    e.preventDefault();
+                    dz.classList.add('border-indigo-500', 'bg-indigo-500/10');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evName => {
                 dz.addEventListener(evName, (e) => {
                     e.preventDefault();
                     dz.classList.remove('border-indigo-500', 'bg-indigo-500/10');
                 });
             });
             dz.addEventListener('drop', (e) => {
-                const file = e.dataTransfer?.files?.[0];
+                const file = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files[0] : null;
                 if (file && file.type.startsWith('video/')) {
                     processSelectedVideoFile(file);
                 } else if (file) {
